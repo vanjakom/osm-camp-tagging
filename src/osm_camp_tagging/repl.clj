@@ -10,8 +10,9 @@
 (def data-path ["Users" "vanja" "dataset-local" "osm-camp-tagging"])
 
 
-;; tags used for first pass filter, element without tags when those removed
-;; is ignored
+;; tags used for first pass filter, element without tags when those removed are
+;; ignored, not merged with attribute-set to prevent case when category is not
+;; captured
 (def ignore-tags
   #{
     "created_by"    
@@ -54,6 +55,8 @@
     "way" ;; looks like bug, way=0, http://osm.org/way/1213430768 
     })
 
+;; tags that should be unique or semi unique ( address ), not important for
+;; categorization
 (def uniqueness-tags
   #{
     "addr:housenumber"
@@ -67,6 +70,13 @@
     "addr:full"
     "addr:province"
     "addr:unit"
+
+    "is_in"
+    "is_in:country"
+    "is_in:country_code"
+    "is_in:county"
+    "is_in:municipality"
+
     "alt_name"
     "facebook"
 
@@ -107,6 +117,8 @@
     "ref:gurs:sta_sid"
     "ref:signed"
 
+    "currency:EUR"
+    "currency:HRK"
     
     "note:de"
     "note:en"
@@ -174,11 +186,6 @@
     "fire_hydrant:pressure"
     "fire_hydrant:type"
 
-    "is_in"
-    "is_in:country"
-    "is_in:country_code"
-    "is_in:county"
-    "is_in:municipality"
 
     "light:count"
     "light:direction"
@@ -191,8 +198,6 @@
     "communication:mobile_phone"
     "communication:wlan"
 
-    "currency:EUR"
-    "currency:HRK"
 
     "roof"
     "roof:colour"
