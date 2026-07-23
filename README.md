@@ -1,4 +1,11 @@
+[notemd]
+[tag:#osm]
+[tag:#camp]
+[tag:#kamp]
+[tag:#osmcamptagging]
+[tag:#log]
 
+# #homepage
 Idea:  
 
 Understand what tags are used to tag objects inside campsite.  
@@ -7,7 +14,15 @@ Majority of code is created with Claude.
 
 Log:  
 
-20260714  
+# 20260719 #todo  
+неко обележава број парцеле са addr:unit  
+
+# 20260717 #todo  
+постоји базична класификација камова tourism=camp_site camp_site=basic,
+camp_site=standard, camp_site=services, camp_site=deluxe
+https://wiki.openstreetmap.org/wiki/Key%3Acamp_site
+
+# 20260714  
 ```
 osmium \
    tags-filter \
@@ -31,7 +46,7 @@ osmium \
    extract \
    --polygon \
    /Users/vanja/dataset-local/osm-camp-tagging/croatia-camps-merged.geojson \
-   -s smart \
+   -s simple \
    /Users/vanja/dataset-local/geofabrik/croatia-260713.osm.pbf \
    -o \
    /Users/vanja/dataset-local/osm-camp-tagging/croatia-camps-full.pbf \
